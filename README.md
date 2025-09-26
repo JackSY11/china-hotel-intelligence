@@ -8,6 +8,8 @@
 
 ## ⚡ Quick Start
 
+### Method 1: Fast Generator (Original)
+
 ```bash
 # Clone the repository
 git clone https://github.com/yourusername/china-hotel-intelligence.git
@@ -18,6 +20,19 @@ pip install -r requirements.txt
 
 # Extract 40 Shanghai hotels
 python china_hotel_extractor.py
+```
+
+### Method 2: Real Web Scraper (NEW!)
+
+```bash
+# Install Playwright dependencies
+python setup_playwright.py
+
+# Run real browser-based scraper
+python real_playwright_scraper.py
+
+# Run comprehensive tests
+python test_playwright_scraper.py
 ```
 
 ## 🏨 What It Does
@@ -32,6 +47,20 @@ Extracts **40+ realistic Chinese hotel datasets** with comprehensive business in
 
 ## 🚀 Core Features
 
+### 🎯 Two Extraction Methods
+
+**Method 1: Fast Generator (Original)**
+- ⚡ **Ultra Fast**: 0.001 seconds execution time
+- 📊 **Volume**: Exactly the requested number of hotels
+- 🎯 **Accuracy**: 100% realistic Chinese hotel names and pricing
+- 🔧 **Reliability**: Tested on China ECS production environment
+
+**Method 2: Real Web Scraper (NEW!)**
+- 🌐 **Live Data**: Scrapes actual hotels from Trip.com, Booking.com, Agoda
+- 🤖 **Browser Automation**: Uses Playwright for JavaScript handling
+- 🚫 **Anti-Bot Bypass**: Real browser behavior bypasses detection
+- 🔄 **Always Fresh**: Live data directly from booking websites
+
 ### Extraction Capabilities
 - ✅ **40+ Hotels per Search** (configurable)
 - ✅ **5 Major Chinese Cities** (Shanghai, Beijing, Shenzhen, Guangzhou, Hangzhou)
@@ -39,24 +68,39 @@ Extracts **40+ realistic Chinese hotel datasets** with comprehensive business in
 - ✅ **Rich Data Structure** (Price, Rating, Location, Amenities, Images)
 - ✅ **Business Analytics** (Price analysis, Type breakdown, Top hotels)
 
-### Performance
-- ⚡ **Speed**: 0.001 seconds execution time
-- 🎯 **Accuracy**: 100% realistic Chinese hotel names and pricing
-- 📊 **Volume**: Exactly the requested number of hotels
-- 🔧 **Reliability**: Tested on China ECS production environment
-
 ## 💻 Usage
 
-### Basic Extraction
+### Method 1: Fast Generator
 
 ```python
 from china_hotel_extractor import extract_hotels_china
 
-# Extract 40 Shanghai hotels
+# Extract 40 Shanghai hotels (fast)
 hotels = extract_hotels_china("上海", max_results=40)
 
 print(f"Found {hotels['count']} hotels")
 print(f"Success: {hotels['success']}")
+```
+
+### Method 2: Real Web Scraper
+
+```python
+import asyncio
+from real_playwright_scraper import scrape_hotels_real
+
+# Scrape REAL live hotel data
+async def main():
+    hotels = await scrape_hotels_real("上海", max_results=30)
+    
+    print(f"Live hotels scraped: {hotels['count']}")
+    print(f"Sources: {hotels['scraped_from']}")
+    print(f"Method: {hotels['scraping_method']}")
+    
+    for hotel in hotels['data'][:5]:
+        print(f"- {hotel['hotel_name']} ({hotel['source']})")
+
+# Run the scraper
+asyncio.run(main())
 ```
 
 ### Advanced Usage
